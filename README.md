@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QR Pro Plus - QR Kod Üretici
 
-## Getting Started
+Modern ve kullanıcı dostu QR kod üretici uygulaması. Metin, URL veya herhangi bir veri için özelleştirilebilir QR kodlar oluşturun.
 
-First, run the development server:
+## Özellikler
+
+- ✅ Gerçek zamanlı QR kod oluşturma
+- ✅ Özelleştirilebilir boyut ve renkler
+- ✅ Logo/ikon ekleme desteği
+- ✅ PNG formatında indirme
+- ✅ WiFi, telefon, URL gibi hızlı örnekler
+- ✅ Dark mode desteği
+- ✅ Mobil uyumlu tasarım
+- ✅ Google AdSense entegrasyonu
+
+## Kurulum
+
+### 1. Bağımlılıkları Yükleyin
+
+```bash
+npm install
+# veya
+yarn install
+# veya
+pnpm install
+```
+
+### 2. Google AdSense Yapılandırması (Opsiyonel)
+
+Reklam göstermek için `.env.local` dosyası oluşturun:
+
+```bash
+# .env.local dosyası oluşturun
+touch .env.local
+```
+
+`.env.local` dosyasına AdSense bilgilerinizi ekleyin:
+
+```env
+# AdSense Publisher ID (ca-pub- ile başlayan)
+NEXT_PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-1234567890123456
+
+# Alternatif olarak Client ID
+# NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-1234567890123456
+```
+
+**AdSense ID'nizi Nasıl Bulursunuz?**
+
+1. [Google AdSense](https://www.google.com/adsense) hesabınıza giriş yapın
+2. Hesap → Hesap bilgileri bölümüne gidin
+3. Publisher ID'nizi kopyalayın (ca-pub- ile başlayan)
+
+### 3. Geliştirme Sunucusunu Başlatın
 
 ```bash
 npm run dev
-# or
+# veya
 yarn dev
-# or
+# veya
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini açın.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Reklam Yerleştirme
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Uygulama aşağıdaki konumlarda reklam gösterir:
 
-## Learn More
+1. **Header Altı**: Sayfa başında banner reklam
+2. **Sidebar (Desktop)**: QR kod yanında dikey reklam (sadece büyük ekranlarda)
+3. **İçerik Arası**: Mobil ve desktop için responsive reklamlar
+4. **Footer Üstü**: Sayfa sonunda banner reklam
 
-To learn more about Next.js, take a look at the following resources:
+Reklamlar otomatik olarak responsive'dir ve AdSense kurallarına uygundur.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Proje Yapısı
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+qr-app/
+├── app/
+│   ├── page.tsx          # Ana sayfa (QR kod üretici)
+│   ├── layout.tsx        # Root layout (AdSense script)
+│   └── globals.css       # Global stiller
+├── components/
+│   └── AdSense.tsx       # AdSense reklam componentleri
+├── lib/
+│   └── adsense.ts        # AdSense yapılandırması
+└── package.json
+```
 
-## Deploy on Vercel
+## Teknolojiler
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Next.js 16.1.1** - React framework
+- **React 19.2.3** - UI library
+- **TypeScript** - Type safety
+- **Tailwind CSS 4** - Styling
+- **qrcode.react** - QR kod üretimi
+- **Google AdSense** - Reklam entegrasyonu
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Deploy
+
+Detaylı deployment talimatları için [DEPLOYMENT.md](./DEPLOYMENT.md) dosyasına bakın.
+
+### Hızlı Başlangıç
+
+1. **GitHub'a Yükle:**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/KULLANICI_ADI/qr-pro-plus.git
+   git push -u origin main
+   ```
+
+2. **Vercel'de Deploy:**
+   - [Vercel](https://vercel.com) hesabınıza giriş yapın
+   - "Add New Project" → GitHub repo'nuzu seçin
+   - Environment variables ekleyin (aşağıya bakın)
+   - "Deploy" butonuna tıklayın
+
+### Environment Variables (Vercel)
+
+Vercel dashboard'da şu environment variables'ları ekleyin:
+
+**Gerekli:**
+- `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` = AdSense Publisher ID'niz (ca-pub-...)
+
+**İsteğe Bağlı:**
+- `NEXT_PUBLIC_ADSENSE_CLIENT_ID` = AdSense Client ID
+- `NEXT_PUBLIC_ADSENSE_HEADER_BANNER` = Header banner ad slot ID
+- `NEXT_PUBLIC_ADSENSE_SIDEBAR` = Sidebar ad slot ID
+- `NEXT_PUBLIC_ADSENSE_FOOTER_BANNER` = Footer banner ad slot ID
+- `NEXT_PUBLIC_ADSENSE_IN_CONTENT` = In-content ad slot ID
+
+**Not:** Environment variables ekledikten sonra "Redeploy" yapmanız gerekir.
+
+## Lisans
+
+Bu proje özel bir projedir.
